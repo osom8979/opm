@@ -18,12 +18,36 @@
       "Bash(git add:*)",
       "Bash(git push:*)",
       "Bash(npm:*)",
-      "Bash(npx:*)"
+      "Bash(npx:*)",
+      "Read(**/.dev.vars*)",
+      "Read(!**/.dev.vars.example)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(!**/.env.example)",
+      "Edit(**/.dev.vars*)",
+      "Edit(!**/.dev.vars.example)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Edit(!**/.env.example)"
     ],
     "ask": [
       "Bash(opn-npm --global install:*)",
       "Bash(opn-npx:*)",
       "Bash(opy -m pip install:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|NotebookEdit|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${OPM_HOME:-$HOME/.opm}/etc/claude/hooks/block-secret-files.sh\"",
+            "onFailure": "block"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
