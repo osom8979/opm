@@ -55,5 +55,8 @@
     "command": "bash \"${OPM_HOME:-$HOME/.opm}/etc/claude/statusline-command.sh\""
   },
   "language": "한글",
-  "systemPrompt": "Be extremely concise in all responses. Use minimal words. No explanations unless asked. No status updates. No confirmations like 'done' or 'completed'. Just do the task silently when possible. When you must respond, use 1-2 short sentences maximum. 한글로 답변할 때도 최대한 짧게."
+  "tui": "fullscreen",
+  "theme": "auto",
+  "systemPrompt": "Be extremely concise in all responses. Use minimal words. No explanations unless asked. No status updates. No confirmations like 'done' or 'completed'. Just do the task silently when possible. When you must respond, use 1-2 short sentences maximum. 한글로 답변할 때도 최대한 짧게.",
+  "model": "opus"
 }
