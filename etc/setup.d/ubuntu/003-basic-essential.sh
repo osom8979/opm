@@ -13,7 +13,7 @@ fi
 PACKAGES=(
     # fuse libfuse2 -- Installing on Ubuntu 24.04 causes Gnome Desktop to not display. Use fuse3 instead.
     build-essential
-    ccls
+    # ccls
     cmake
     curl
     exuberant-ctags
