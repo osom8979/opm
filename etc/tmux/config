@@ -100,7 +100,10 @@ set-environment -g TMUX_FZF_MENU \
 'Logging Toggle\n~/.tmux/plugins/tmux-logging/scripts/toggle_logging.sh\n'\
 'Logging Screen Capture\n~/.tmux/plugins/tmux-logging/scripts/screen_capture.sh\n'\
 'Logging Save History\n~/.tmux/plugins/tmux-logging/scripts/save_complete_history.sh\n'\
-'Logging Clear History\n~/.tmux/plugins/tmux-logging/scripts/clear_history.sh\n'
+'Logging Clear History\n~/.tmux/plugins/tmux-logging/scripts/clear_history.sh\n'\
+'Cue Start (prefix+T)\n~/.tmux/plugins/tmux-cue/bin/tmux-cue --active\n'\
+'Cue Example\n~/.tmux/plugins/tmux-cue/bin/tmux-cue --active ~/.tmux/plugins/tmux-cue/examples/demo.md\n'\
+'Cue Stop\n~/.tmux/plugins/tmux-cue/bin/tmux-cue --stop\n'
 
 #################
 # List of plugins
@@ -115,6 +118,11 @@ set -g @plugin 'erikw/tmux-powerline'
 set -g @plugin 'wfxr/tmux-power'
 set -g @plugin 'wfxr/tmux-net-speed'
 set -g @plugin 'sainnhe/tmux-fzf'
+set -g @plugin 'osom8979/tmux-cue'
+
+# tmux-cue: send Markdown code blocks step by step to the next pane (prefix + T).
+set -g @cue-key 'T'
+set -g @cue-width '40%'
 
 set -g @resurrect-save 'S'
 set -g @resurrect-restore 'R'
