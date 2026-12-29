@@ -1,3 +1,36 @@
+-- Neovim 0.12 호환성 처리:
+-- nvim-treesitter의 master 브랜치는 `all = false` 옵션으로 predicate/directive를 등록하지만,
+-- Neovim 0.12부터 이 옵션이 제거되어 `match[id]`가 항상 TSNode 리스트로 전달된다.
+-- 핸들러를 다시 등록하면서 리스트를 기존 방식의 단일 노드(마지막 노드)로 변환한다.
+if vim.fn.has("nvim-0.12") == 1 then
+    local query = require("vim.treesitter.query")
+    local add_predicate = query.add_predicate
+    local add_directive = query.add_directive
+
+    local function wrap(register)
+        return function(name, handler, opts)
+            register(name, function(match, ...)
+                local nodes = {}
+                for id, value in pairs(match) do
+                    nodes[id] = type(value) == "table" and value[#value] or value
+                end
+                return handler(nodes, ...)
+            end, opts)
+        end
+    end
+
+    query.add_predicate = wrap(add_predicate)
+    query.add_directive = wrap(add_directive)
+    package.loaded["nvim-treesitter.query_predicates"] = nil
+    local ok, err = pcall(require, "nvim-treesitter.query_predicates")
+    query.add_predicate = add_predicate
+    query.add_directive = add_directive
+
+    if not ok then
+        vim.notify("nvim-treesitter 호환성 처리 실패: " .. tostring(err), vim.log.levels.WARN)
+    end
+end
+
 require'nvim-treesitter.configs'.setup {
     ensure_installed = {
         "c",
