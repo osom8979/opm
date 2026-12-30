@@ -20,6 +20,7 @@ PACKAGES=(
     fzf
     git
     gnome-control-center
+    gnome-shell-extension-manager
     htop
     jq
     language-pack-ko
