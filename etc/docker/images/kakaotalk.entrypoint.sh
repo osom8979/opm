@@ -85,6 +85,21 @@ for f in /usr/share/fonts/truetype/nanum/*.ttf; do
     [[ -e "$f" ]] && ln -sf "$f" "$FONTS_DST/"
 done
 
+# Native menus -- the tray icon's among them -- are drawn in Tahoma, and wine's
+# Tahoma has no Hangul. Wine falls back through FontLink for missing glyphs, but
+# its stock entries only name Windows fonts (Gulim, Malgun Gothic, ...) that do
+# not exist here, so every syllable comes out as an empty box. Link to Nanum
+# instead. Redone on every launch because a wine upgrade refreshes the prefix
+# and puts the stock entries back.
+FONT_LINK_KEY='HKLM\Software\Microsoft\Windows NT\CurrentVersion\FontLink\SystemLink'
+for face in "Tahoma" "Microsoft Sans Serif"; do
+    if ! wine reg add "$FONT_LINK_KEY" /v "$face" /t REG_MULTI_SZ \
+            /d 'NanumGothic.ttf,NanumGothic' /f &> /dev/null; then
+        echo "[kakaotalk] WARN: could not link a Korean font to $face;" >&2
+        echo "[kakaotalk] menus may show boxes instead of Hangul." >&2
+    fi
+done
+
 # Point a Windows folder inside the prefix at the shared directory. Whatever
 # the folder already holds is carried across first: a prefix that predates this
 # wiring can have real files in it, and they would otherwise stay stranded in
