@@ -12,9 +12,6 @@
       "Edit(.env*)",
       "Read(.env*)",
       "Write(.env*)"
-    ],
-    "ask": [
-      "Bash(git commit *)"
     ]
   }
 }
