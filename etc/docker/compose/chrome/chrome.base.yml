@@ -7,10 +7,20 @@ services:
     # SYS_ADMIN 없이 Chromium 샌드박스를 켠다. Docker 기본 프로필에 clone, unshare 만 추가로 허용했다.
     security_opt:
       - seccomp=./chrome.seccomp.json
+      - no-new-privileges
     volumes:
       # 이미지가 --no-sandbox 를 붙이지 않게 한다.
       - ./check-pid-namespace.sh:/usr/bin/check_pid_namespace:ro
+    # 웹 화면의 계정. generate-compose 가 생성한다.
+    env_file:
+      - ./web-auth.env
     environment:
+      # 웹 화면의 WebSocket 은 Origin 을 검사하지 않으므로 인증으로 막는다.
+      WEB_AUTHENTICATION: 1
+      # localhost 에서 HTTP 로 접속하므로 HTTPS 없이 허용한다.
+      WEB_AUTHENTICATION_ALLOW_INSECURE: 1
+      # 웹 인증을 거치지 않는 VNC 포트는 닫는다.
+      VNC_LISTENING_PORT: -1
       TZ: ${TZ:-Asia/Seoul}
       DISPLAY_WIDTH: ${DISPLAY_WIDTH:-1920}
       DISPLAY_HEIGHT: ${DISPLAY_HEIGHT:-1080}
