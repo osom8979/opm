@@ -1,0 +1,29 @@
+# 모든 인스턴스의 공통 설정. generate-compose 가 만드는 docker-compose.yml 에서 extends 로 사용한다.
+services:
+  chrome:
+    image: jlesage/chromium:${CHROMIUM_VERSION:-latest}
+    restart: unless-stopped
+    shm_size: 2g
+    # SYS_ADMIN 없이 Chromium 샌드박스를 켠다. Docker 기본 프로필에 clone, unshare 만 추가로 허용했다.
+    security_opt:
+      - seccomp=./chrome.seccomp.json
+    volumes:
+      # 이미지가 --no-sandbox 를 붙이지 않게 한다.
+      - ./check-pid-namespace.sh:/usr/bin/check_pid_namespace:ro
+    environment:
+      TZ: ${TZ:-Asia/Seoul}
+      DISPLAY_WIDTH: ${DISPLAY_WIDTH:-1920}
+      DISPLAY_HEIGHT: ${DISPLAY_HEIGHT:-1080}
+      ENABLE_CJK_FONT: 1
+      # 에이전트가 브라우저를 닫아도 컨테이너 안에서 다시 실행한다.
+      KEEP_APP_RUNNING: 1
+      # CDP(Chrome DevTools Protocol). 이미지에 내장된 socat 이 9222 로 중계한다.
+      CHROMIUM_REMOTE_DEBUGGING: 1
+      CHROMIUM_CUSTOM_ARGS: --no-first-run
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:9222/json/version"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+      start_interval: 1s
